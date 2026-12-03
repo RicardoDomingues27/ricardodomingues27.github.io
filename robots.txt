@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ricardodomingues27.github.io/politicas-apps-maju-e-maite/sitemap.xml
