@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ricardodomingues27.github.io/politicas-apps-maju-e-maite/sitemap.xml
+Sitemap: https://libraniumtech.com.br/sitemap.xml
+Sitemap: https://libraniumtech.com.br/politicas-apps-maju-e-maite/sitemap.xml
+Sitemap: https://libraniumtech.com.br/maju-e-maite/sitemap.xml
