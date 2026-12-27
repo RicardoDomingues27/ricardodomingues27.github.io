@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Os Kitneteiros — Monte sua kitnet por menos</title>
+<meta name="description" content="Produtos que a gente indica para montar, cuidar e deixar a kitnet bonita gastando pouco: manutenção, cama e banho, decoração, cozinha e organização.">
+<link rel="canonical" href="https://libraniumtech.com.br/kitneteiros/">
+<meta property="og:title" content="Os Kitneteiros — Monte sua kitnet por menos">
+<meta property="og:description" content="Seleção de produtos para a kitnet, por categoria, com link direto na Shopee.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<style>
+:root{--navy:#14213d;--gold:#f5a623;--gold2:#e8941a;--bg:#f7f4ee;--card:#fff;--muted:#5d6678;--line:#e6e1d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--navy);line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--navy);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+.hero{min-height:230px;margin:16px 0;border-radius:22px;background:linear-gradient(135deg,#14213d 0%,#24365f 100%);color:#fff;padding:28px 22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.94) 30%,rgba(20,33,61,.35));z-index:0}
+.hero img{position:absolute;right:0;top:0;width:75%;height:100%;object-fit:cover}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px);line-height:1.1;position:relative;z-index:1}
+.hero h1 b{color:var(--gold)}
+.hero p{margin:0 0 16px;max-width:460px;color:#d9deea;position:relative;z-index:1}
+.btn{display:inline-block;background:var(--gold);color:#1b1b1b;font-weight:700;border:0;border-radius:12px;padding:12px 18px;text-decoration:none;font-size:15px;cursor:pointer;position:relative;z-index:1}
+.btn:hover{background:var(--gold2)}
+.aviso{font-size:12.5px;color:var(--muted);background:#fff8e8;border:1px solid #f1dfb2;border-radius:12px;padding:10px 12px;margin:0 0 20px}
+h2{font-size:20px;margin:22px 0 12px}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.cats{grid-template-columns:repeat(5,1fr)}}
+.cat{position:relative;border:2px solid transparent;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:1/1;background:#ddd;text-align:left}
+.cat img{width:100%;height:100%;object-fit:cover;display:block}
+.cat span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(transparent,rgba(20,33,61,.9))}
+.cat.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,.3)}
+.cat:last-child{grid-column:span 2;aspect-ratio:2/1}
+@media(min-width:700px){.cat:last-child{grid-column:auto;aspect-ratio:1/1}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.grid .card{flex:0 0 66%;max-width:270px;scroll-snap-align:start;min-width:0}
+@media(min-width:700px){.grid .card{flex-basis:30%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1/1;background:#eee}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:14px;line-height:1.3;font-weight:600}
+.card .v{font-size:12px;color:var(--muted)}
+.card .p{font-size:19px;font-weight:800;margin-top:auto}
+.card .btn{text-align:center;padding:10px;font-size:14px;margin-top:6px}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+body{padding-bottom:64px}
+nav.bn{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 10px;z-index:9}
+nav.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted);text-decoration:none;min-width:70px}
+nav.bn a b{font-size:19px;line-height:1}
+nav.bn a.on{color:var(--navy)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 40px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+ <a class="logo" href="/kitneteiros/"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Os Kitneteiros</a>
+ <a class="back" href="/">libraniumtech.com.br</a>
+</div></header>
+<main class="wrap">
+ <section class="hero"><img id="heroimg" alt="" referrerpolicy="no-referrer">
+  <h1>Monte sua kitnet <b>por menos</b></h1>
+  <p>Os produtos que a gente indica para cuidar, arrumar e deixar a kitnet bonita sem gastar muito.</p>
+  <a class="btn" href="#produtos">Ver produtos</a>
+ </section>
+ <p class="aviso"><b>Aviso:</b> os links abaixo são de afiliado da Shopee. Se você comprar por eles, a gente pode receber uma pequena comissão, e o preço para você não muda. Os preços foram vistos em 27/12/2026 e podem mudar na Shopee.</p>
+ <h2 id="catstit">Categorias</h2>
+ <div class="cats" id="cats" style="scroll-margin-top:10px"></div>
+ <div id="produtos"></div>
+ <h2 id="tit"></h2>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Imagens e preços são da Shopee. Conteúdo informativo, sem recomendação profissional.</p>
+</main>
+<footer><div class="wrap">Os Kitneteiros é um canal do TikTok (<b>@os.kitneteiros</b>) da <a href="/">Libranium</a>. Como participante do programa de afiliados da Shopee, podemos receber comissão por compras feitas pelos links desta página.</div></footer>
+<nav class="bn"><a class="on" href="#top"><b>🏠</b>Início</a><a href="#cats"><b>▦</b>Categorias</a><a href="#produtos"><b>🛒</b>Produtos</a><a href="/"><b>↗</b>Libranium</a></nav>
+<script>
+const CATS=[{"nome": "Manutenção", "itens": [{"t": "Torneira de cozinha de parede", "p": "R$ 34,90", "v": "+1 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l8-mloy643lo2km1c.webp", "u": "https://s.shopee.com.br/4fytRFmQbi"}, {"t": "Fechadura interna de embutir com chave", "p": "R$ 38,90", "v": "+4 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820lu-mtbmandko4ci24.webp", "u": "https://s.shopee.com.br/6L77QKocG0"}, {"t": "Maleta de ferramentas", "p": "R$ 21,90", "v": "+2 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l7-mleieo1zr75z8f.webp", "u": "https://s.shopee.com.br/AUwgO3OCX6"}]}, {"nome": "Cama e banho", "itens": [{"t": "Jogo de lençol casal 4 peças, percal 200 fios", "p": "R$ 74,99", "v": "677 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-lx99lxo8a9j37c.webp", "u": "https://s.shopee.com.br/8AYlbn9vxc"}, {"t": "Kit de toalhas de banho 100% algodão", "p": "R$ 74,90", "v": "+10 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820lq-mslfzq1mh34767.webp", "u": "https://s.shopee.com.br/2Layf6DjaV"}, {"t": "Kit 2 travesseiros 50x70", "p": "R$ 79,98", "v": "+10 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l8-mo17nf8g07427a.webp", "u": "https://s.shopee.com.br/30qfSLsn0v"}]}, {"nome": "Decoração", "itens": [{"t": "Espelho redondo decorativo 60 cm", "p": "R$ 72,90", "v": "748 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mik3rdhf5ssm55.webp", "u": "https://s.shopee.com.br/7fcV0xEDWF"}, {"t": "Tapete de sala peludo 1,50 x 1,00", "p": "R$ 27,90", "v": "+8 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820mf-muavyox8w2df27.webp", "u": "https://s.shopee.com.br/1qei4GDxfw"}, {"t": "Quadro decorativo moderno, 3 peças", "p": "R$ 49,00", "v": "", "img": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mi3d8rnpf9qae5.webp", "u": "https://s.shopee.com.br/5qAqpdKOhY"}]}, {"nome": "Cozinha", "itens": [{"t": "Utensílios de cozinha de silicone, 12 peças", "p": "R$ 64,99", "v": "81 vendidos", "img": "https://down-bs-br.img.susercontent.com/6a5ff7cdeb608446b09107076c321bcb.webp", "u": "https://s.shopee.com.br/907sbTYKu7"}, {"t": "Jogo de panelas", "p": "R$ 131,00", "v": "360 vendidos", "img": "https://down-bs-br.img.susercontent.com/dee937ec6ead4f9b866b75dc5effd64e.webp", "u": "https://s.shopee.com.br/20y8Gdc6sn"}, {"t": "Escorredor de louça inox dobrável", "p": "R$ 22,42", "v": "509 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-loll6emu56spc9.webp", "u": "https://s.shopee.com.br/5qAqpi4lXh"}]}, {"nome": "Organização", "itens": [{"t": "Organizador de gaveta colmeia", "p": "R$ 8,90", "v": "+1 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-mag16cnxk2hb3f.webp", "u": "https://s.shopee.com.br/2BHYSzvuzw"}, {"t": "Prateleira organizadora extensível", "p": "R$ 57,99", "v": "184 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l7-msm5n9qm7bicb6.webp", "u": "https://s.shopee.com.br/9V49CV7C5a"}, {"t": "Suporte de pia 4 em 1 (detergente, esponja)", "p": "R$ 22,99", "v": "35 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-mdosu2rnvt155a.webp", "u": "https://s.shopee.com.br/3g6MFoFsKB"}]}];
+const $=id=>document.getElementById(id);
+let cur=0;
+function render(){
+ $('cats').innerHTML=CATS.map((c,i)=>`<button class="cat${i==cur?' on':''}" data-i="${i}" aria-label="${c.nome}"><img src="${c.itens[0].img}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>${c.nome}</span></button>`).join('');
+ $('chips').innerHTML=CATS.map((c,i)=>`<button class="chip${i==cur?' on':''}" data-i="${i}">${c.nome}</button>`).join('');
+ const c=CATS[cur];
+ $('tit').textContent='Nossa seleção de '+c.nome;
+ $('grid').innerHTML=c.itens.map(p=>`<div class="card"><div class="ph"><img src="${p.img}" alt="${p.t}" referrerpolicy="no-referrer" loading="lazy"></div><div class="b"><h3>${p.t}</h3><div class="v">${p.v}</div><div class="p">${p.p}</div><a class="btn" href="${p.u}" target="_blank" rel="sponsored noopener">Ver na Shopee</a></div></div>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;render();if(b.classList.contains('cat'))$('tit').scrollIntoView({behavior:'smooth',block:'start'})});
+$('heroimg').src=CATS[2].itens[0].img;render();
+</script>
+</body>
+</html>
