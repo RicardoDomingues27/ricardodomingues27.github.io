@@ -33,7 +33,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 h2{font-size:20px;margin:22px 0 12px}
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.cats{grid-template-columns:repeat(5,1fr)}}
-.cat{position:relative;border:2px solid transparent;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:1/1;background:#ddd;text-align:left}
+.cat{display:block;position:relative;border:2px solid transparent;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:1/1;background:#ddd;text-align:left}
 .cat img{width:100%;height:100%;object-fit:cover;display:block}
 .cat span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(transparent,rgba(20,33,61,.9))}
 .cat.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,.3)}
@@ -43,10 +43,12 @@ h2{font-size:20px;margin:22px 0 12px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:none}
-.grid::-webkit-scrollbar{display:none}
-.grid .card{flex:0 0 66%;max-width:270px;scroll-snap-align:start;min-width:0}
-@media(min-width:700px){.grid .card{flex-basis:30%}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.sec{scroll-margin-top:12px}
+.sec h2{display:flex;align-items:center;gap:8px}
+.sec h2:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+html{scroll-behavior:smooth}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{aspect-ratio:1/1;background:#eee}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -80,9 +82,6 @@ footer a{color:var(--navy)}
  <h2 id="catstit">Categorias</h2>
  <div class="cats" id="cats" style="scroll-margin-top:10px"></div>
  <div id="produtos"></div>
- <h2 id="tit"></h2>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
  <p class="note">Imagens e preços são da Shopee. Conteúdo informativo, sem recomendação profissional.</p>
 </main>
 <footer><div class="wrap">Os Kitneteiros é um canal do TikTok (<b>@os.kitneteiros</b>) da <a href="/">Libranium</a>. Como participante do programa de afiliados da Shopee, podemos receber comissão por compras feitas pelos links desta página.</div></footer>
@@ -90,15 +89,10 @@ footer a{color:var(--navy)}
 <script>
 const CATS=[{"nome": "Manutenção", "itens": [{"t": "Torneira de cozinha de parede", "p": "R$ 34,90", "v": "+1 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l8-mloy643lo2km1c.webp", "u": "https://s.shopee.com.br/4fytRFmQbi"}, {"t": "Fechadura interna de embutir com chave", "p": "R$ 38,90", "v": "+4 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820lu-mtbmandko4ci24.webp", "u": "https://s.shopee.com.br/6L77QKocG0"}, {"t": "Maleta de ferramentas", "p": "R$ 21,90", "v": "+2 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l7-mleieo1zr75z8f.webp", "u": "https://s.shopee.com.br/AUwgO3OCX6"}]}, {"nome": "Cama e banho", "itens": [{"t": "Jogo de lençol casal 4 peças, percal 200 fios", "p": "R$ 74,99", "v": "677 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-lx99lxo8a9j37c.webp", "u": "https://s.shopee.com.br/8AYlbn9vxc"}, {"t": "Kit de toalhas de banho 100% algodão", "p": "R$ 74,90", "v": "+10 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820lq-mslfzq1mh34767.webp", "u": "https://s.shopee.com.br/2Layf6DjaV"}, {"t": "Kit 2 travesseiros 50x70", "p": "R$ 79,98", "v": "+10 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l8-mo17nf8g07427a.webp", "u": "https://s.shopee.com.br/30qfSLsn0v"}]}, {"nome": "Decoração", "itens": [{"t": "Espelho redondo decorativo 60 cm", "p": "R$ 72,90", "v": "748 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mik3rdhf5ssm55.webp", "u": "https://s.shopee.com.br/7fcV0xEDWF"}, {"t": "Tapete de sala peludo 1,50 x 1,00", "p": "R$ 27,90", "v": "+8 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820mf-muavyox8w2df27.webp", "u": "https://s.shopee.com.br/1qei4GDxfw"}, {"t": "Quadro decorativo moderno, 3 peças", "p": "R$ 49,00", "v": "", "img": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mi3d8rnpf9qae5.webp", "u": "https://s.shopee.com.br/5qAqpdKOhY"}]}, {"nome": "Cozinha", "itens": [{"t": "Utensílios de cozinha de silicone, 12 peças", "p": "R$ 64,99", "v": "81 vendidos", "img": "https://down-bs-br.img.susercontent.com/6a5ff7cdeb608446b09107076c321bcb.webp", "u": "https://s.shopee.com.br/907sbTYKu7"}, {"t": "Jogo de panelas", "p": "R$ 131,00", "v": "360 vendidos", "img": "https://down-bs-br.img.susercontent.com/dee937ec6ead4f9b866b75dc5effd64e.webp", "u": "https://s.shopee.com.br/20y8Gdc6sn"}, {"t": "Escorredor de louça inox dobrável", "p": "R$ 22,42", "v": "509 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-loll6emu56spc9.webp", "u": "https://s.shopee.com.br/5qAqpi4lXh"}]}, {"nome": "Organização", "itens": [{"t": "Organizador de gaveta colmeia", "p": "R$ 8,90", "v": "+1 mil vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-mag16cnxk2hb3f.webp", "u": "https://s.shopee.com.br/2BHYSzvuzw"}, {"t": "Prateleira organizadora extensível", "p": "R$ 57,99", "v": "184 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-820l7-msm5n9qm7bicb6.webp", "u": "https://s.shopee.com.br/9V49CV7C5a"}, {"t": "Suporte de pia 4 em 1 (detergente, esponja)", "p": "R$ 22,99", "v": "35 vendidos", "img": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-mdosu2rnvt155a.webp", "u": "https://s.shopee.com.br/3g6MFoFsKB"}]}];
 const $=id=>document.getElementById(id);
-let cur=0;
 function render(){
- $('cats').innerHTML=CATS.map((c,i)=>`<button class="cat${i==cur?' on':''}" data-i="${i}" aria-label="${c.nome}"><img src="${c.itens[0].img}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>${c.nome}</span></button>`).join('');
- $('chips').innerHTML=CATS.map((c,i)=>`<button class="chip${i==cur?' on':''}" data-i="${i}">${c.nome}</button>`).join('');
- const c=CATS[cur];
- $('tit').textContent='Nossa seleção de '+c.nome;
- $('grid').innerHTML=c.itens.map(p=>`<div class="card"><div class="ph"><img src="${p.img}" alt="${p.t}" referrerpolicy="no-referrer" loading="lazy"></div><div class="b"><h3>${p.t}</h3><div class="v">${p.v}</div><div class="p">${p.p}</div><a class="btn" href="${p.u}" target="_blank" rel="sponsored noopener">Ver na Shopee</a></div></div>`).join('');
+ $('cats').innerHTML=CATS.map((c,i)=>`<a class="cat" href="#c${i}" aria-label="${c.nome}"><img src="${c.itens[0].img}" alt="" referrerpolicy="no-referrer" loading="lazy"><span>${c.nome}</span></a>`).join('');
+ $('produtos').innerHTML=CATS.map((c,i)=>`<section class="sec" id="c${i}"><h2>${c.nome}</h2><div class="grid">`+c.itens.map(p=>`<div class="card"><div class="ph"><img src="${p.img}" alt="${p.t}" referrerpolicy="no-referrer" loading="lazy"></div><div class="b"><h3>${p.t}</h3><div class="v">${p.v}</div><div class="p">${p.p}</div><a class="btn" href="${p.u}" target="_blank" rel="sponsored noopener">Ver na Shopee</a></div></div>`).join('')+`</div></section>`).join('');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;render();if(b.classList.contains('cat'))$('tit').scrollIntoView({behavior:'smooth',block:'start'})});
 $('heroimg').src=CATS[2].itens[0].img;render();
 </script>
 </body>
